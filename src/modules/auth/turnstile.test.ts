@@ -1,4 +1,4 @@
-import { test, afterEach } from "node:test";
+import { test, afterEach } from "@jest/globals";
 import assert from "node:assert/strict";
 import type { NextFunction, Request, Response } from "express";
 import { verifyTurnstile } from "./turnstile.ts";
