@@ -1,4 +1,4 @@
-import { test, after } from "node:test";
+import { test, afterAll } from "@jest/globals";
 import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
 import { app } from "../../app.ts";
@@ -43,7 +43,7 @@ async function loginAs(email: string) {
   return res.headers.get("set-cookie")!.split(";")[0];
 }
 
-after(async () => {
+afterAll(async () => {
   await prisma.user.deleteMany({ where: { email: { in: emails } } });
   await prisma.$disconnect();
   server.close();
