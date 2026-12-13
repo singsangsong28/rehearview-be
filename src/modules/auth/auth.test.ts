@@ -1,4 +1,4 @@
-import { test, after } from "node:test";
+import { expect, test, afterAll } from "@jest/globals";
 import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
 import { app } from "../../app.ts";
@@ -19,7 +19,7 @@ setMailer(async (m) => {
 const post = (path: string, body: object, cookie = "") =>
   fetch(base + path, { method: "POST", headers: { "Content-Type": "application/json", cookie }, body: JSON.stringify(body) });
 
-after(async () => {
+afterAll(async () => {
   await prisma.user.deleteMany({ where: { email } });
   await prisma.$disconnect();
   server.close();
@@ -115,7 +115,7 @@ test("회원 탈퇴: 계정과 연결된 모든 데이터가 삭제되고 다시
 
   // 계정 정보: 로그인 방식과 면접 기록 수
   const info = await (await fetch(base + "/auth/account", { headers: { cookie } })).json();
-  assert.deepEqual({ ...info, createdAt: undefined, consentAt: undefined }, { email: del, createdAt: undefined, consentAt: undefined, hasPassword: true, providers: ["github"], interviewCount: 1 });
+  expect({ ...info, createdAt: undefined, consentAt: undefined }).toEqual({ email: del, createdAt: undefined, consentAt: undefined, hasPassword: true, providers: ["github"], interviewCount: 1 });
   assert.equal((await fetch(base + "/auth/account")).status, 401); // 로그인 필요
 
   // 삭제

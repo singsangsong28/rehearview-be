@@ -1,4 +1,4 @@
-import { test, after } from "node:test";
+import { test, afterAll } from "@jest/globals";
 import assert from "node:assert/strict";
 import { prisma } from "../../lib/db.ts";
 import { loginWithProfile } from "./oauth.service.ts";
@@ -7,7 +7,7 @@ const stamp = Date.now();
 const e = (n: string) => `oauth-${n}-${stamp}@example.com`;
 const ids = [`g-${stamp}`, `h-${stamp}`, `k-${stamp}`, `n-${stamp}`, `x-${stamp}`];
 
-after(async () => {
+afterAll(async () => {
   await prisma.user.deleteMany({
     where: {
       OR: [
